@@ -24,7 +24,7 @@ public class Player : MonoBehaviour,IHittable
     [SerializeField] private float frogSpeed = 0.375f;
     Vector2 moveAxis,lookAxis;
     [SerializeField] private PlayerControls controls;
-    private InputAction move, aim, fire, look;
+    private InputAction move, aim, fire, look, pause;
     [SerializeField] private bool lockRotation = false;
     public Transform orbitTarget;
     [SerializeField] private float orbFreq = 1f, orbAmp=.25f;
@@ -91,6 +91,10 @@ public class Player : MonoBehaviour,IHittable
         fire.Enable();
         fire.performed += Fire;
 
+        pause = controls.Player.Pause;
+        pause.Enable();
+        pause.performed += Pause;
+
         aim = controls.Player.Aim;
         aim.Enable();
         aim.performed += Aim;
@@ -112,7 +116,7 @@ public class Player : MonoBehaviour,IHittable
     // Update is called once per frame
     void Update()
     {
-        if (GameEngine.hitStop <= 0)
+        if (GameEngine.hitStop <= 0 && !GameEngine.IsPaused)
         {
             if (curHealth <= 0&&state!=PlayerState.dead)
                 Death();
@@ -140,7 +144,7 @@ public class Player : MonoBehaviour,IHittable
                 {
                     if (moveAxis != Vector2.zero)
                     { 
-                        RotateWeapon(CardinalDir(moveAxis));
+                        RotateWeapon(CardinalDir(moveAxis,45));
                         FacingDir(moveAxis); 
                     }
                 }
@@ -148,7 +152,7 @@ public class Player : MonoBehaviour,IHittable
                 {
                     if (lookAxis != Vector2.zero)
                     { 
-                        RotateWeapon(CardinalDir(lookAxis));
+                        RotateWeapon(CardinalDir(lookAxis, 45));
                         FacingDir(lookAxis);
                     }
                 }
@@ -162,21 +166,21 @@ public class Player : MonoBehaviour,IHittable
     }
     private void OnDrawGizmos()
     {
-        Vector3 forward = CardinalDir(moveAxis.normalized) * 1;
+        Vector3 forward = CardinalDir(moveAxis.normalized,45) * 1;
         Gizmos.color = Color.red;
         Debug.DrawRay(transform.position, forward, Color.red);
     }
 
 private void FixedUpdate()
     {
-        if (GameEngine.hitStop <= 0)
+        if (GameEngine.hitStop <= 0 && !GameEngine.IsPaused)
         {
             switch (state)
             {
                 case PlayerState.neutral:
                     if (move.ReadValue<Vector2>() != Vector2.zero)
                     {
-                        velocity = CardinalDir(moveAxis.normalized) * moveSpeed;
+                        velocity = CardinalDir(moveAxis.normalized, 45) * moveSpeed;
                         BumpCombat();
                     }
                     break;
@@ -193,7 +197,7 @@ private void FixedUpdate()
                     if (stunTimer > 0)
                     {
                         if (move.ReadValue<Vector2>() != Vector2.zero)
-                            velocity = CardinalDir(moveAxis.normalized) * frogSpeed;
+                            velocity = CardinalDir(moveAxis.normalized, 90) * frogSpeed;
                         //Vector3 destination = transform.position + (Vector3)moveAxis;
                         //StartCoroutine(LeapFrog(destination));
                         stunTimer -= Time.fixedDeltaTime;
@@ -240,15 +244,15 @@ private void FixedUpdate()
     private void BumpCombat()
     {
         //var ray = new Ray(this.transform.position, CardinalDir(moveAxis.normalized));
-        RaycastHit2D hitEnemy = Physics2D.Raycast(this.transform.position, CardinalDir(moveAxis.normalized), 1.25f, targetLayer);
+        RaycastHit2D hitEnemy = Physics2D.Raycast(this.transform.position, CardinalDir(moveAxis.normalized, 45), 1.25f, targetLayer);
         if (hitEnemy)
         {
             Enemy enemy = hitEnemy.transform.GetComponent<Enemy>();
-            enemy.Hit(0, 1, 0, CardinalDir(moveAxis.normalized),bumpForce);
+            enemy.Hit(0, 1, 0, CardinalDir(moveAxis.normalized, 45),bumpForce);
             fireRate = .25f;
             state = PlayerState.firing;
             gunObject.transform.DOComplete();
-            gunObject.transform.DOPunchPosition(CardinalDir(moveAxis.normalized), shootRecovery);
+            gunObject.transform.DOPunchPosition(CardinalDir(moveAxis.normalized, 45), shootRecovery);
             Debug.Log("Hit");
         }
     }
@@ -356,10 +360,17 @@ private void FixedUpdate()
 
     private void FacingDir(Vector2 dir)
     {
-        spriteRend.transform.localScale = new Vector3(Mathf.Sign(CardinalDir(dir).x), 1f, 1f);
+        spriteRend.transform.localScale = new Vector3(Mathf.Sign(CardinalDir(dir, 45).x), 1f, 1f);
     }
 
     private int currentBullet;
+    private void Pause(InputAction.CallbackContext context)
+    {
+        if (state == PlayerState.neutral)
+        {
+            GameEngine.gameEngine.PauseGame();
+        }
+    }
     private void Aim(InputAction.CallbackContext context)
     {
         lockRotation = true;
@@ -376,7 +387,7 @@ private void FixedUpdate()
     }
     private void Fire(InputAction.CallbackContext context)
     {
-        if (GameEngine.hitStop <= 0)
+        if (GameEngine.hitStop <= 0 && !GameEngine.IsPaused)
         {
             if (state == PlayerState.neutral)
             {
@@ -399,7 +410,7 @@ private void FixedUpdate()
                     Vector3 punchScale = new Vector3(1.025f, 1.025f, 1);
                     gunObject.transform.DOPunchScale(punchScale, .25f,2,shootRecovery);
                     //set bulletDirection
-                    proj.GetComponent<Projectile>().ChangeDirection(CardinalDir(lookAxis));
+                    proj.GetComponent<Projectile>().ChangeDirection(CardinalDir(lookAxis, 45));
                     proj.GetComponent<Projectile>().ChangeOwner(this.gameObject);
                     //firingState
                     fireRate = shootRecovery;
@@ -609,14 +620,14 @@ private void FixedUpdate()
             audioManager.PlaySound(sound);
         }
     }
-    public static Vector2 CardinalDir(Vector2 vector)
+    public static Vector2 CardinalDir(Vector2 vector, float radian)
     {
         float angle = Mathf.Atan2(vector.y, vector.x);
         float hypotenuse = Mathf.Sqrt(vector.x * vector.x) + (vector.y * vector.y);
-        float rad = Mathf.Deg2Rad*45;
+        float rad = Mathf.Deg2Rad * radian;//45 = 8 angles, 90 = 4 angles
         float snap = Mathf.Round(angle / rad) * rad;
         //int octant = Mathf.RoundToInt(45 * angle / (2 * Mathf.PI) + 45) % 45;
-            Vector2 snappedVector = new Vector2(Mathf.Cos(snap)*hypotenuse,Mathf.Sin(snap)*hypotenuse);
+        Vector2 snappedVector = new Vector2(Mathf.Cos(snap) * hypotenuse, Mathf.Sin(snap) * hypotenuse);
         return snappedVector;
     }
     public static Vector3 Round2HalfPoint(Vector3 vector)

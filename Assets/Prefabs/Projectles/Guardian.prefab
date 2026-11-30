@@ -186,9 +186,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   queen: {fileID: 0}
-  speed: 240
+  speed: 180
   angle: 0
   radius: 2
+  force: 5.625
   damage: 1
 --- !u!58 &2483768550829670575
 CircleCollider2D:

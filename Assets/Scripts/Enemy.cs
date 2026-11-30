@@ -20,9 +20,11 @@ public class Enemy : MonoBehaviour,IHittable
     private bool active = false;
 
 
+    [Header("Health")]
     [SerializeField]
     private float maxHealth;
     private float health;
+    private float lastPowerHit;
     [Header("Movement")]
     private Vector2 velocity = new Vector2();
     [SerializeField]
@@ -168,7 +170,7 @@ public class Enemy : MonoBehaviour,IHittable
         if (!active)
             return;
 
-        if (GameEngine.hitStop <= 0)
+        if (GameEngine.hitStop <= 0 && !GameEngine.IsPaused)
         {
             CheckDeath();
             CooldownTimers();
@@ -229,7 +231,7 @@ public class Enemy : MonoBehaviour,IHittable
     }
     private void FixedUpdate()
     {
-        if (GameEngine.hitStop<=0)
+        if (GameEngine.hitStop <= 0 && !GameEngine.IsPaused)
         {
             MoveVelocity();
         }

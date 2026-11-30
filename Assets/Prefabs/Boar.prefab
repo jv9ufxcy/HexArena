@@ -175,11 +175,12 @@ MonoBehaviour:
   flashMat: {fileID: 2100000, guid: 7827467bf931b0949a9c91885d4c723c, type: 2}
   active: 1
   maxHealth: 2
-  speed: 3.75
-  chargeSpeed: 9.375
+  speed: 1.875
+  chargeSpeed: 5.625
   stoppingDistance: 4
   retreatDistance: 7
   projectileObject: {fileID: 6514229213537963326, guid: c48999da5dbfe874c82afa492631efe2, type: 3}
+  projectilesInScene: []
   projectileFirePoint: {fileID: 7639573691241108868}
   startTimeBtwShots: 0.5
   audioManager: {fileID: 0}

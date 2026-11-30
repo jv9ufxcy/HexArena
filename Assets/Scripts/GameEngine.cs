@@ -31,8 +31,11 @@ public class GameEngine : MonoBehaviour
     public List<GameObject> pickupCrateList = new List<GameObject>();
     public GameObject mobileHUD;
 
-    public Transform DamagePopup;
+    [SerializeField] private GameObject pauseScreen;
+    private static bool isPaused = false;
+    public static bool IsPaused { get => isPaused; set => isPaused = value; }
 
+    public Transform DamagePopup;
     public Spawner spawner;
     public TilemapManager tilemapManager;
     [SerializeField]private List<int> levels = new List<int>();
@@ -167,7 +170,7 @@ public class GameEngine : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (hitStop<=0)
+        if (hitStop <= 0 && !GameEngine.IsPaused)
         {
             if (countDown) CountdownTimer();
         }
@@ -217,20 +220,23 @@ public class GameEngine : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (hitStop > 0)
+        if (!IsPaused)
         {
-            hitStop--;
-        }
-        else
-        {
-            tickTimer += Time.fixedDeltaTime;
-            if (tickTimer >= tickTimerMax)
+            if (hitStop > 0)
             {
-                tickTimer -= tickTimerMax;
-                tick++;
-                if (OnTick != null)
+                hitStop--;
+            }
+            else
+            {
+                tickTimer += Time.fixedDeltaTime;
+                if (tickTimer >= tickTimerMax)
                 {
-                    OnTick(this, new OnTickEventArgs { tick = tick });
+                    tickTimer -= tickTimerMax;
+                    tick++;
+                    if (OnTick != null)
+                    {
+                        OnTick(this, new OnTickEventArgs { tick = tick });
+                    }
                 }
             }
         }
@@ -267,11 +273,33 @@ public class GameEngine : MonoBehaviour
             }
         }
     }
+    public void PauseGame()
+    {
+        if (IsPaused)
+        {
+            IsPaused = false;
+        }
+        else 
+        {
+            IsPaused = true;
+        }
+        pauseScreen.SetActive(IsPaused);
+    }
     public static void GlobalPrefab(int _index, GameObject _parentObj)
     {
         GameObject nextPrefab = Instantiate(gameEngine.globalPrefabs[_index], _parentObj.transform.position, _parentObj.transform.rotation, _parentObj.transform);
         //nextPrefab.transform.localScale = _parentObj.transform.localScale;
         
+        nextPrefab.transform.SetParent(null);
+       
+    }
+    public static void GlobalPrefabProjectile(int _index, GameObject _parentObj)
+    {
+        GameObject nextPrefab = Instantiate(gameEngine.globalPrefabs[_index], _parentObj.transform.position, _parentObj.transform.rotation, _parentObj.transform);
+        //nextPrefab.transform.localScale = _parentObj.transform.localScale;
+        Projectile projectile = nextPrefab.GetComponentInChildren<Projectile>();
+        if (projectile)
+            projectile.ChangeOwner(_parentObj);
         nextPrefab.transform.SetParent(null);
        
     }

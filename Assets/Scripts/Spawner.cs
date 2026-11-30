@@ -111,12 +111,14 @@ public class Spawner : MonoBehaviour
     }
     private void Update()
     {
-        if (battleState==spawnState.Active)
+        if (GameEngine.hitStop <= 0 && !GameEngine.IsPaused)
         {
-            StartWaves();
-            //int seconds = Mathf.FloorToInt(waveTimer % 60);
-            //waveText.SetText(seconds.ToString());
+            if (battleState == spawnState.Active)
+            {
+                StartWaves();
+            }
         }
+            
     }
     private void SummonEnemy(int enemyIndex,Vector3 pos)
     {

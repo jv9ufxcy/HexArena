@@ -22,7 +22,7 @@ public class BulletSpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(GameEngine.hitStop<=0)
+        if(GameEngine.hitStop<=0&&!GameEngine.IsPaused)
         {
             if (curTime > 0)
             {

@@ -116,7 +116,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -1, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 2.5, y: 2.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1894225734384091901}
@@ -139,6 +139,7 @@ MonoBehaviour:
   damage: 1
   bouncePower: 1
   lifeTime: 0.3
+  knockbackForce: 5.625
   punchScaleDur: 0.25
   punchScale: {x: 1.125, y: 1.125, z: 1}
   canHitSelf: 1

@@ -83,8 +83,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 3
   startingHealth: 2
-  moveSpeed: 5.625
-  frogSpeed: 3.75
+  moveSpeed: 3.75
+  frogSpeed: 1.875
   lockRotation: 0
   orbitTarget: {fileID: 7867109675696581925}
   orbFreq: 1
@@ -107,6 +107,7 @@ MonoBehaviour:
   target:
     serializedVersion: 2
     m_Bits: 64
+  bumpForce: 5.625
   gunChamber: 050000000500000005000000010000000300000001000000
   ammo: 000000000100000001000000010000000300000003000000030000000500000005000000050000000500000005000000
   uiScript: {fileID: 0}

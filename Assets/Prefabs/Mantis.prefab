@@ -64,7 +64,8 @@ MonoBehaviour:
   chargeSpeed: 24
   stoppingDistance: 5
   retreatDistance: 7
-  projectileObject: {fileID: 6514229213537963326, guid: c48999da5dbfe874c82afa492631efe2, type: 3}
+  projectileObject: {fileID: 6514229213537963326, guid: d6a5c974d135f684d94956d7a12971c4, type: 3}
+  projectilesInScene: []
   projectileFirePoint: {fileID: 4631566747530762567}
   startTimeBtwShots: 0.25
   audioManager: {fileID: 0}

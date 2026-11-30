@@ -20,7 +20,7 @@ public class Bullet : MonoBehaviour
     }
     void Update()
     {
-        if (GameEngine.hitStop<=0)
+        if (GameEngine.hitStop<=0&&!GameEngine.IsPaused)
         {
             transform.Translate(velocity * speed * Time.deltaTime);
         }

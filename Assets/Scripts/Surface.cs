@@ -6,7 +6,7 @@ using DG.Tweening;
 public class Surface : MonoBehaviour
 {
     [SerializeField]
-    private int damageOverTime=32;
+    private int damageOverTime=1;
     [SerializeField]
     [Range(0f, 5f)]
     private int spellEffectIndex=5;
@@ -33,7 +33,7 @@ public class Surface : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GameEngine.hitStop<=0)
+        if (GameEngine.hitStop <= 0 && !GameEngine.IsPaused)
         {
             material.SetTextureOffset("_MainTex", currentPos += scrollSpeed * Time.deltaTime); 
             lifeTime -=Time.deltaTime;

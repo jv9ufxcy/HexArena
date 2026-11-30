@@ -72,7 +72,7 @@ public class Projectile : MonoBehaviour
     }
     private void Update()
     {
-        if (GameEngine.hitStop <= 0)
+        if (GameEngine.hitStop <= 0 && !GameEngine.IsPaused)
             rb.velocity = direction * Mathf.Max(speed, 0);
         else
             rb.velocity = Vector3.zero;
@@ -93,7 +93,7 @@ public class Projectile : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!canHitSelf && other.gameObject == owner)
-            return;
+            Physics2D.IgnoreCollision(other, GetComponent<Collider2D>(), true);
         IHittable hit = other.GetComponent<IHittable>();
         if (hit != null)
         {
@@ -122,10 +122,10 @@ public class Projectile : MonoBehaviour
                 GameEngine.GlobalPrefab(bulletEffect, this.gameObject);
                 break;
             case 2:
-                GameEngine.GlobalPrefab(superBulletEffect, this.gameObject);
+                GameEngine.GlobalPrefabProjectile(superBulletEffect, this.gameObject);
                 break;
             case 3:
-                GameEngine.GlobalPrefab(ultraBulletEffect, this.gameObject);
+                GameEngine.GlobalPrefabProjectile(ultraBulletEffect, this.gameObject);
                 break;
             default:
                 GameEngine.GlobalPrefab(bulletEffect, this.gameObject);

@@ -87,6 +87,7 @@ MonoBehaviour:
   damageOverTime: 1
   spellEffectIndex: 5
   lifeTime: 6
+  force: 5.625
   scrollSpeed: {x: 2, y: 0}
   currentPos: {x: 0, y: 0}
 --- !u!198 &2382868974139703809
@@ -5149,6 +5150,14 @@ PrefabInstance:
     - target: {fileID: 2387961245182377577, guid: 8f77dbe72222c15439149583876e9079, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6278595233871000787, guid: 8f77dbe72222c15439149583876e9079, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7966311657372354351, guid: 8f77dbe72222c15439149583876e9079, type: 3}
+      propertyPath: bouncePower
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8665007405511753188, guid: 8f77dbe72222c15439149583876e9079, type: 3}
       propertyPath: m_Name

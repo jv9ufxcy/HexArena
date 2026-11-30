@@ -254,7 +254,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   velocity: {x: 0, y: 0}
   damage: 1
-  speed: 3.75
+  speed: 5.625
   rotation: 0
   force: 0
   canHitSelf: 0

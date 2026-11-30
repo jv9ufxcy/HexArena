@@ -50,7 +50,7 @@ MonoBehaviour:
   wave:
     bulletIndex: 0
     numberOfBullets: 4
-    speed: 11.25
+    speed: 5.625
     velocityX: 1
     velocityY: 1
     minRot: 45
